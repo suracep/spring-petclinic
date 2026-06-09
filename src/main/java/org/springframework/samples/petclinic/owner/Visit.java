@@ -35,10 +35,12 @@ import jakarta.validation.constraints.NotBlank;
 @Table(name = "visits")
 public class Visit extends BaseEntity {
 
+	// The scheduled date for the visit; formatted for binding and stored in DB
 	@Column(name = "visit_date")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate date;
 
+	// Short textual description of the visit's reason
 	@NotBlank
 	private String description;
 
@@ -46,6 +48,7 @@ public class Visit extends BaseEntity {
 	 * Creates a new instance of Visit for tomorrow
 	 */
 	public Visit() {
+		// Default new visits to tomorrow to encourage future-dated visits
 		this.date = LocalDate.now().plusDays(1);
 	}
 

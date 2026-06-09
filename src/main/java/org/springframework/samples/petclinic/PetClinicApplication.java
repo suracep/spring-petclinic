@@ -30,6 +30,7 @@ import org.springframework.context.annotation.ImportRuntimeHints;
 public class PetClinicApplication {
 
 	public static void main(String[] args) {
+		// Application entry point for Spring Boot - boots the embedded container
 		SpringApplication.run(PetClinicApplication.class, args);
 	}
 

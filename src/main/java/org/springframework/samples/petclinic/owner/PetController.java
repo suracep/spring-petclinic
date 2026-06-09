@@ -60,6 +60,7 @@ class PetController {
 
 	@ModelAttribute("types")
 	public Collection<PetType> populatePetTypes() {
+		// Provide available pet types to views for form population
 		return this.types.findPetTypes();
 	}
 
@@ -75,6 +76,7 @@ class PetController {
 	public Pet findPet(@PathVariable("ownerId") int ownerId,
 			@PathVariable(name = "petId", required = false) Integer petId) {
 
+		// If no petId provided, prepare a new Pet instance for creation forms
 		if (petId == null) {
 			return new Pet();
 		}
@@ -100,6 +102,7 @@ class PetController {
 	public String initCreationForm(Owner owner, ModelMap model) {
 		Pet pet = new Pet();
 		owner.addPet(pet);
+		// Prepare model for pet creation form
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
 
@@ -117,9 +120,11 @@ class PetController {
 		}
 
 		if (result.hasErrors()) {
+			// Validation errors — return to the pet creation form
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		}
 
+		// Persist new pet via the owner aggregate
 		owner.addPet(pet);
 		this.owners.save(owner);
 		redirectAttributes.addFlashAttribute("message", "New Pet has been Added");
@@ -151,9 +156,11 @@ class PetController {
 		}
 
 		if (result.hasErrors()) {
+			// Validation failed — show edit form again
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		}
 
+		// Apply changes to the existing Pet and persist
 		updatePetDetails(owner, pet);
 		redirectAttributes.addFlashAttribute("message", "Pet details has been edited");
 		return "redirect:/owners/{ownerId}";

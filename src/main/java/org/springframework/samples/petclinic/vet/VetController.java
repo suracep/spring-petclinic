@@ -48,6 +48,7 @@ class VetController {
 		Vets vets = new Vets();
 		Page<Vet> paginated = findPaginated(page);
 		vets.getVetList().addAll(paginated.toList());
+		// Add pagination details to the model and return the vets view
 		return addPaginationModel(page, paginated, model);
 	}
 
@@ -72,6 +73,7 @@ class VetController {
 		// objects so it is simpler for JSon/Object mapping
 		Vets vets = new Vets();
 		vets.getVetList().addAll(this.vetRepository.findAll());
+		// Return a serializable wrapper for the list of vets
 		return vets;
 	}
 

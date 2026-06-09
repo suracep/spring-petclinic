@@ -45,14 +45,17 @@ import jakarta.persistence.Table;
 @Table(name = "pets")
 public class Pet extends NamedEntity {
 
+	// The pet's birth date; formatted for form binding and persisted to the DB
 	@Column
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate birthDate;
 
+	// Reference to the pet's type (e.g. cat, dog) stored as a foreign key
 	@ManyToOne
 	@JoinColumn(name = "type_id")
 	private PetType type;
 
+	// All visits for this pet; ordering ensures chronological traversal
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "pet_id")
 	@OrderBy("date ASC")
@@ -79,6 +82,7 @@ public class Pet extends NamedEntity {
 	}
 
 	public void addVisit(Visit visit) {
+		// Add a visit record for this pet (persisted through cascade)
 		getVisits().add(visit);
 	}
 

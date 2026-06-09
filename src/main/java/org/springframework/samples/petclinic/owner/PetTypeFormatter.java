@@ -45,6 +45,7 @@ public class PetTypeFormatter implements Formatter<PetType> {
 	@Override
 	public String print(PetType petType, Locale locale) {
 		String name = petType.getName();
+		// Convert PetType to a user-facing string for form rendering
 		return name != null ? name : "<null>";
 	}
 
@@ -56,6 +57,7 @@ public class PetTypeFormatter implements Formatter<PetType> {
 				return type;
 			}
 		}
+		// If no matching PetType is found, indicate parse failure
 		throw new ParseException("type not found: " + text, 0);
 	}
 
