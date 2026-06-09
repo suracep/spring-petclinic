@@ -48,19 +48,23 @@ import jakarta.validation.constraints.NotBlank;
 @Table(name = "owners")
 public class Owner extends Person {
 
+	// Owner's street address
 	@Column
 	@NotBlank
 	private String address;
 
+	// Owner's city
 	@Column
 	@NotBlank
 	private String city;
 
+	// Owner's telephone number (10 digits enforced by validation)
 	@Column
 	@NotBlank
 	@Pattern(regexp = "\\d{10}", message = "{telephone.invalid}")
 	private String telephone;
 
+	// Pets owned by this Owner. Cascade ensures changes propagate to DB.
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "owner_id")
 	@OrderBy("name")
@@ -95,6 +99,7 @@ public class Owner extends Person {
 	}
 
 	public void addPet(Pet pet) {
+		// Only add pets that are new (not yet persisted) to avoid duplicates
 		if (pet.isNew()) {
 			getPets().add(pet);
 		}
@@ -170,6 +175,7 @@ public class Owner extends Person {
 
 		Assert.notNull(pet, "Invalid Pet identifier!");
 
+		// Delegate to the Pet object to keep Visit lifecycle with the Pet
 		pet.addVisit(visit);
 	}
 

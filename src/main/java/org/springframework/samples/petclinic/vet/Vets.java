@@ -37,6 +37,7 @@ public class Vets {
 		if (vets == null) {
 			vets = new ArrayList<>();
 		}
+		// Lazily initialize and return the list used for serialization/views
 		return vets;
 	}
 

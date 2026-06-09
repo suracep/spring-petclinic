@@ -39,16 +39,19 @@ public class PetValidator implements Validator {
 		String name = pet.getName();
 		// name validation
 		if (!StringUtils.hasText(name)) {
+			// Name must be present and non-blank
 			errors.rejectValue("name", REQUIRED, REQUIRED);
 		}
 
 		// type validation
 		if (pet.isNew() && pet.getType() == null) {
+			// New pets must have a type selected
 			errors.rejectValue("type", REQUIRED, REQUIRED);
 		}
 
 		// birth date validation
 		if (pet.getBirthDate() == null) {
+			// Birth date is required for pets
 			errors.rejectValue("birthDate", REQUIRED, REQUIRED);
 		}
 	}

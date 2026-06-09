@@ -29,4 +29,6 @@ import jakarta.persistence.Table;
 @Table(name = "specialties")
 public class Specialty extends NamedEntity {
 
+	// Marker class for a Vet's specialty (e.g., surgery, dentistry). Inherits name/id behavior.
+
 }
